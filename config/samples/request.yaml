@@ -1,0 +1,19 @@
+apiVersion: access.platform.example.com/v1alpha1
+kind: AccessRequest
+metadata:
+  name: breakglass-view
+  namespace: tenant-a
+spec:
+  subjects:
+    - kind: User
+      name: tenant-a-engineer01
+  namespaces:
+    - team-a-dev
+    - team-a-staging
+  roleRef:
+    kind: ClusterRole
+    name: view
+  duration: 2h
+  reason: "incident triage"
+  ticketId: "INC-12345"
+  policyRef: tenant-a-standard

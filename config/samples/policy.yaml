@@ -1,0 +1,18 @@
+apiVersion: access.platform.example.com/v1alpha1
+kind: AccessPolicy
+metadata:
+  name: tenant-a-standard
+spec:
+  allowedSubjects:
+    - '^User:tenant-a-.*$'
+    - '^Group:tenant-a-.*$'
+  allowedRoleRefs:
+    - kind: ClusterRole
+      name: view
+    - kind: ClusterRole
+      name: edit
+  maxDuration: 8h
+  allowClusterScope: false
+  approvalRequired: true
+  denySystemMasters: true
+  denyClusterAdmin: true
